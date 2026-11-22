@@ -24,8 +24,17 @@ def lees_commando(invoer: str) -> str | None:
     al het andere     -> None (ongeldige invoer)
     Hoofdletters en spaties eromheen maken niet uit.
     """
-    raise NotImplementedError
-
+    temp: str = invoer.strip().lower()
+    if temp == "rol":
+        return "rol"
+    elif temp == "r":
+        return "rol"
+    elif temp == "opgeven" :
+        return "opgeven"
+    elif temp == "o":
+        return "opgeven"
+    else:
+        return None
 
 def zet_stappen(positie: int, stappen: int) -> int:
     """Loop een aantal stappen vooruit.
@@ -33,8 +42,11 @@ def zet_stappen(positie: int, stappen: int) -> int:
     Kom je voorbij het eindvak, dan tel je de rest terug.
     Voorbeeld: op 62 met 3 stappen -> 63, 62, 61 -> eindigt op 61.
     """
-    raise NotImplementedError
-
+    temp = positie + stappen
+    if temp > EINDVAK:
+        return EINDVAK - (temp - EINDVAK)
+    else:
+        return temp
 
 def verplaats(positie: int, worp: int, geluksgetal: int = GELUKSGETAL) -> int:
     """Bereken de nieuwe positie na een worp.
@@ -43,9 +55,13 @@ def verplaats(positie: int, worp: int, geluksgetal: int = GELUKSGETAL) -> int:
     hetzelfde aantal stappen.
     Voorbeeld: op 11, worp 3, geluksgetal 14 -> 14 -> 17.
     """
-    raise NotImplementedError
+    nieuwe_positie = zet_stappen(positie, worp)
+    if nieuwe_positie == 14: 
+        return nieuwe_positie + worp
+    else:
+        return nieuwe_positie
 
 
 def heeft_gewonnen(positie: int) -> bool:
     """True als de speler precies op het eindvak staat."""
-    raise NotImplementedError
+    return positie == EINDVAK
