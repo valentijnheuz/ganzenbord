@@ -42,11 +42,11 @@ def zet_stappen(positie: int, stappen: int) -> int:
     Kom je voorbij het eindvak, dan tel je de rest terug.
     Voorbeeld: op 62 met 3 stappen -> 63, 62, 61 -> eindigt op 61.
     """
-    temp = positie + stappen
-    if temp > EINDVAK:
-        return EINDVAK - (temp - EINDVAK)
+    nieuwe_positie = positie + stappen
+    if nieuwe_positie > EINDVAK:
+        return EINDVAK - (nieuwe_positie - EINDVAK)
     else:
-        return temp
+        return nieuwe_positie
 
 def verplaats(positie: int, worp: int, geluksgetal: int = GELUKSGETAL) -> int:
     """Bereken de nieuwe positie na een worp.
