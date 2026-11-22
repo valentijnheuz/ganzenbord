@@ -56,7 +56,7 @@ def verplaats(positie: int, worp: int, geluksgetal: int = GELUKSGETAL) -> int:
     Voorbeeld: op 11, worp 3, geluksgetal 14 -> 14 -> 17.
     """
     nieuwe_positie = zet_stappen(positie, worp)
-    if nieuwe_positie == 14: 
+    if nieuwe_positie == geluksgetal: 
         return nieuwe_positie + worp
     else:
         return nieuwe_positie
