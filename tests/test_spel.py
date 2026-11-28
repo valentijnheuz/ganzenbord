@@ -62,6 +62,9 @@ def test_geen_geluksgetal_gewone_zet():
 def test_verplaats_telt_ook_terug():
     assert spel.verplaats(62, 3, geluksgetal=14) == 61
 
+def test_verplaats_telt_ook_terug2():
+    assert spel.verplaats(55, 5, geluksgetal=60) == 61
+
 
 # --- winnen ----------------------------------------------------------------
 

@@ -57,7 +57,8 @@ def verplaats(positie: int, worp: int, geluksgetal: int = GELUKSGETAL) -> int:
     """
     nieuwe_positie = zet_stappen(positie, worp)
     if nieuwe_positie == geluksgetal: 
-        return nieuwe_positie + worp
+        print( f"geluksgetal bereikt! Speler mocht nog een keer {worp} stappen zetten")
+        return zet_stappen(nieuwe_positie, worp)
     else:
         return nieuwe_positie
 

@@ -22,7 +22,7 @@ def speel_een_potje() -> int:
         commando = spel.lees_commando(input(f"Speler {speler} (vak {posities[speler]}), rol (r) of opgeven (o)?"))
 
         # - bij ongeldige invoer: meld dat en vraag opnieuw
-        if commando == None:
+        if commando is None:
             print("Dat snap ik niet! Druk (r) om te rollen of (o) om op te geven")
         elif commando == "opgeven": 
             winnaar = andere_speler(speler)
@@ -31,23 +31,40 @@ def speel_een_potje() -> int:
         else:
             worp: int = spel.rol_dobbelsteen()
             nieuwe_positie = spel.verplaats(posities[speler], worp)
+            print(f"Speler {speler} rolt een {worp} en gaat van vak {posities[speler]} naar vak {nieuwe_positie}")
+            posities[speler] = nieuwe_positie
+            print(toon_bord(posities))
             if spel.heeft_gewonnen(nieuwe_positie):
-                print(f"speler {speler} heeft gewonnen!")
+                print(f"Speler {speler} heeft gewonnen!")
                 return speler
             else:
-                posities[speler] = nieuwe_positie
                 speler = andere_speler(speler)
         # - bij "opgeven": de andere speler wint
         # - bij "rol": spel.rol_dobbelsteen() en spel.verplaats(...)
         # - check spel.heeft_gewonnen(...) en wissel van beurt
-    print("Speel een potje - Nog niet gemaakt!")
 
+def toon_bord(posities):
+    regels = []
+    # loop over 0 tot 64 met stappen van 16 (0, 16, 32, 48)
+    for start in range(0, spel.EINDVAK + 1, 16):
+        velden = []
+        # loop over (0 -> 15), (16 -> 31), (32 -> 47) en (48 -> 63)
+        for veld in range(start, min(start + 16, spel.EINDVAK + 1)):
+            # als een speler op het huidige veld staat, geef dan z'n nummer
+            spelers = "".join(str(s) for s, p in sorted(posities.items()) if p == veld)
+            # vul teken met het spelernummer of een * als het veld het geluksgetal is en anders een .
+            teken = spelers or ("*" if veld == spel.GELUKSGETAL else ".")
+            # zet het teken in de velden lijst 
+            velden.append(f"{teken:>2}")            
+        regels.append(f"{start:>2}: " + " ".join(velden))
+
+    return "\n".join(regels)
 
 def lees_commando(invoer: str) -> str | None:
     """Vertaal wat de speler typt naar een commando.
 
-    "rol" of "r"      -> "rol"
-    "opgeven" of "o"  -> "opgeven"
+    "ja" of "j"      -> "ja"
+    "nee" of "n"  -> "nee"
     al het andere     -> None (ongeldige invoer)
     Hoofdletters en spaties eromheen maken niet uit.
     """
@@ -74,7 +91,7 @@ def main() -> None:
             print("Bedankt voor het spelen!")
             break
         else:
-            print("Dat snap ik niet! Druk (ja) om nog een keer te spelen of (nee) om op te geven")
+            print("Dat snap ik niet! Druk (ja) om nog een keer te spelen of (nee) om te stoppen")
 
 
 if __name__ == "__main__":
