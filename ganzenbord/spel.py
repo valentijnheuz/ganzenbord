@@ -36,6 +36,7 @@ def lees_commando(invoer: str) -> str | None:
     else:
         return None
 
+# dit geeft aan dat als je over het eindvak heen gaat en nog een deel van je worp over hebt, dat je positie dan word terug geteld
 def zet_stappen(positie: int, stappen: int) -> int:
     """Loop een aantal stappen vooruit.
 

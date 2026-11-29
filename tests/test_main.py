@@ -32,17 +32,17 @@ def test_na_speler_2_komt_speler_1():
 
 @pytest.mark.parametrize("invoer", ["ja", "j", "JA", "  j  "])
 def test_ja_commando(invoer):
-    assert main.lees_commando(invoer) == "ja"
+    assert main.lees_commando(invoer, main.JA_NEE) == "ja"
 
 
 @pytest.mark.parametrize("invoer", ["nee", "n", "Nee", " n "])
 def test_nee_commando(invoer):
-    assert main.lees_commando(invoer) == "nee"
+    assert main.lees_commando(invoer, main.JA_NEE) == "nee"
 
 
 @pytest.mark.parametrize("invoer", ["", "x", "jawel", "r", "o"])
 def test_ongeldig_ja_nee(invoer):
-    assert main.lees_commando(invoer) is None
+    assert main.lees_commando(invoer, main.JA_NEE) is None
 
 
 # --- speel_een_potje -------------------------------------------------------

@@ -74,3 +74,39 @@ def test_gewonnen_op_63():
 
 def test_niet_gewonnen_op_62():
     assert not spel.heeft_gewonnen(62)
+# --- spelers ---------------------------------------------------------------
+
+def test_speler_begint_op_vak_0():
+    assert spel.Speler(nummer=1, naam="Ann").positie == 0
+
+def test_maak_spelers_geeft_volgnummer_naam_en_startpositie():
+    spelers: dict[ int, dict]
+    spelers = {
+                1: {"nummer": 1, "naam": "Ann", "positie": 0},
+                2: {"nummer": 2, "naam": "Bob", "positie": 0},
+                3: {"nummer": 3, "naam": "Cas", "positie": 0}
+                }
+    # assert spel.maak_spelers(["Ann", "Bob", "Cas"]) == [
+    #     spel.Speler(nummer=1, naam="Ann", positie=0),
+    #     spel.Speler(nummer=2, naam="Bob", positie=0),
+    #     spel.Speler(nummer=3, naam="Cas", positie=0),
+    # ]
+
+def test_maak_spelers_zonder_namen():
+    assert spel.maak_spelers([]) == []
+
+# --- aantal spelers --------------------------------------------------------
+
+@pytest.mark.parametrize("invoer, aantal", [("2", 2), ("3", 3), (" 10 ", 10)])
+def test_geldig_aantal_spelers(invoer, aantal):
+    assert spel.lees_aantal(invoer) == aantal
+
+@pytest.mark.parametrize("invoer", ["", "twee", "1", "0", "-3", "2.5"])
+def test_ongeldig_aantal_spelers(invoer):
+    assert spel.lees_aantal(invoer) is None
+
+# --- beurt doorgeven -------------------------------------------------------
+
+@pytest.mark.parametrize("huidig, aantal, volgende", [(0, 2, 1), (1, 2, 0), (1, 3, 2), (2, 3, 0)])
+def test_volgende_beurt(huidig, aantal, volgende):
+    assert spel.volgende_beurt(huidig, aantal) == volgende
