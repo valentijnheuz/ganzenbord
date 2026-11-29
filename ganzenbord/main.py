@@ -109,10 +109,10 @@ def main() -> None:
     spelers: dict[int, dict] = {}
     while True:
         antwoord: str = input("Hoeveel spelers doen er mee?")
-        if antwoord.isdigit():
+        if antwoord.isdigit() and int(antwoord) > 1:
             aantal_spelers = int(antwoord)
             break
-        elif int(antwoord) < 2:
+        elif antwoord.isdigit() and int(antwoord) < 2:
             print("Er moeten minstens 2 spelers meedoen")
         else:
             print("Dat snap ik niet, geef een getal")
@@ -125,8 +125,13 @@ def main() -> None:
 
     while True:
         antwoord = lees_commando(input("Wil je nog een keer spelen? (ja/nee) "), JA_NEE)
-        if antwoord == "ja": 
+        if antwoord == "ja" and len(spelers) > 1: 
+            for speler in spelers.values():
+                speler['positie'] = 0
             speel_een_potje(spelers)
+        elif antwoord == "ja" and len(spelers) == 1:
+            print("Er moeten minstens 2 spelers meedoen om te kunnen spelen")
+            break
         elif antwoord == "nee":
             print("Bedankt voor het spelen!")
             break
