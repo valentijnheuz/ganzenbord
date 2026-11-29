@@ -112,6 +112,8 @@ def main() -> None:
         if antwoord.isdigit():
             aantal_spelers = int(antwoord)
             break
+        elif int(antwoord) < 2:
+            print("Er moeten minstens 2 spelers meedoen")
         else:
             print("Dat snap ik niet, geef een getal")
 
@@ -124,7 +126,7 @@ def main() -> None:
     while True:
         antwoord = lees_commando(input("Wil je nog een keer spelen? (ja/nee) "), JA_NEE)
         if antwoord == "ja": 
-            speel_een_potje()
+            speel_een_potje(spelers)
         elif antwoord == "nee":
             print("Bedankt voor het spelen!")
             break
